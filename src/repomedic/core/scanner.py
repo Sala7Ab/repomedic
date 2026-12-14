@@ -1,4 +1,5 @@
 """Safe filesystem traversal for repository scans."""
+
 from __future__ import annotations
 
 from collections.abc import Iterator
@@ -48,9 +49,7 @@ def iter_files(
     while stack:
         current = stack.pop()
         try:
-            entries = sorted(
-                current.iterdir(), key=lambda item: item.name.casefold(), reverse=True
-            )
+            entries = sorted(current.iterdir(), key=lambda item: item.name.casefold(), reverse=True)
         except OSError as exc:
             if warnings is not None:
                 warnings.append(f"Cannot read directory {current.relative_to(root)}: {exc}")
