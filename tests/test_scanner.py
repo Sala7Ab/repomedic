@@ -53,7 +53,7 @@ def test_scanner_honors_additional_exclusions(tmp_path: Path) -> None:
 
 
 def test_scanner_skips_symlink_directories(tmp_path: Path) -> None:
-    target = tmp_path / "target"
+    target = tmp_path.parent / f"{tmp_path.name}-external-target"
     target.mkdir()
     (target / "secret.txt").write_text("not scanned", encoding="utf-8")
     link = tmp_path / "linked-dir"
