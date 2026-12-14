@@ -1,6 +1,8 @@
 import json
 from pathlib import Path
+
 from typer.testing import CliRunner
+
 from repomedic.cli import app
 
 runner = CliRunner()
@@ -18,7 +20,9 @@ def test_cli_json_output_file_is_valid(tmp_path: Path) -> None:
     target.mkdir()
     (target / "README.md").write_text("hello", encoding="utf-8")
     output = tmp_path / "report.json"
-    result = runner.invoke(app, ["scan", str(target), "--format", "json", "--output", str(output)])
+    result = runner.invoke(
+        app, ["scan", str(target), "--format", "json", "--output", str(output)]
+    )
     assert result.exit_code == 0
     assert json.loads(output.read_text(encoding="utf-8"))["files_scanned"] == 1
 
