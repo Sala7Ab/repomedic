@@ -9,7 +9,27 @@ description = "A local-first repository health checker"
 readme = "README.md"
 requires-python = ">=3.12"
 license = "MIT"
+keywords = ["repository-health", "filesystem", "cli", "developer-tools", "local-first"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Quality Assurance",
+  "Topic :: Utilities",
+]
 dependencies = ["typer>=0.12.5", "rich>=13.9.4", "pydantic>=2.10.0"]
+
+[project.urls]
+Homepage = "https://github.com/Sala7Ab/repomedic"
+Repository = "https://github.com/Sala7Ab/repomedic"
+Issues = "https://github.com/Sala7Ab/repomedic/issues"
+Changelog = "https://github.com/Sala7Ab/repomedic/blob/main/CHANGELOG.md"
+Security = "https://github.com/Sala7Ab/repomedic/blob/main/SECURITY.md"
 
 [project.optional-dependencies]
 dev = ["pytest>=8.3.0", "pytest-cov>=6.0.0", "ruff>=0.8.0", "mypy>=1.13.0"]

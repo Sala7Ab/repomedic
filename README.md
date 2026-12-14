@@ -13,14 +13,34 @@ Repository problems are often visible before a build or review: missing project 
 - Python 3.12 or newer
 - Windows, macOS, or Linux
 
-## Install from a source checkout
+## Install
+
+Install the current development version directly from GitHub:
 
 ```bash
+python -m pip install "git+https://github.com/Sala7Ab/repomedic.git"
+```
+
+Then run:
+
+```bash
+repomedic scan .
+```
+
+A PyPI release is not available yet. The GitHub installation above installs the current `main` branch.
+
+### Install from a source checkout
+
+```bash
+git clone https://github.com/Sala7Ab/repomedic.git
+cd repomedic
 python -m venv .venv
 # Windows PowerShell: .venv\Scripts\Activate.ps1
 # macOS/Linux: source .venv/bin/activate
-python -m pip install -e .
+python -m pip install .
 ```
+
+For editable development installs, use `python -m pip install -e ".[dev]"`.
 
 ## Usage
 
