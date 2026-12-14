@@ -42,3 +42,14 @@ def test_cli_json_stdout_is_valid_json(tmp_path: Path) -> None:
     result = runner.invoke(app, ["scan", str(tmp_path), "--format", "json"])
     assert result.exit_code == 0
     assert json.loads(result.stdout)["files_scanned"] == 1
+
+
+def test_cli_rejects_unsupported_report_format(tmp_path: Path) -> None:
+    result = runner.invoke(app, ["scan", str(tmp_path), "--format", "xml"])
+    assert result.exit_code != 0
+    assert "format must be 'text' or 'json'" in result.output
+
+
+def test_cli_rejects_zero_file_size_limit(tmp_path: Path) -> None:
+    result = runner.invoke(app, ["scan", str(tmp_path), "--max-file-size-mb", "0"])
+    assert result.exit_code != 0
