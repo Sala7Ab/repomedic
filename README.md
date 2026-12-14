@@ -1,12 +1,12 @@
-# RepoMedic
+# RepoMedic Local
 
-**A local-first checkup for software repositories.** RepoMedic inspects repository structure and reports practical hygiene issues without uploading source code, executing project code, or modifying the scanned directory.
+**A local-first checkup for software repositories.** RepoMedic Local inspects repository structure and reports practical hygiene issues without uploading source code, executing project code, or modifying the scanned directory.
 
 > **Alpha software:** the current release provides a small set of filesystem checks. It is not a malware scanner, secret-content scanner, dependency vulnerability scanner, or substitute for code review.
 
-## Why RepoMedic?
+## Why RepoMedic Local?
 
-Repository problems are often visible before a build or review: missing project documentation, absent licensing, accidentally tracked environment files, and oversized assets. RepoMedic provides a quick, repeatable local report to help maintainers spot these issues.
+Repository problems are often visible before a build or review: missing project documentation, absent licensing, accidentally tracked environment files, and oversized assets. RepoMedic Local provides a quick, repeatable local report to help maintainers spot these issues.
 
 ## Requirements
 
@@ -15,7 +15,15 @@ Repository problems are often visible before a build or review: missing project 
 
 ## Install
 
-Install the current development version directly from GitHub:
+The PyPI distribution is named `repomedic-local`; the installed command remains `repomedic`.
+
+When published, install it with:
+
+```bash
+python -m pip install repomedic-local
+```
+
+For the current development version, install directly from GitHub:
 
 ```bash
 python -m pip install "git+https://github.com/Sala7Ab/repomedic.git"
@@ -27,15 +35,13 @@ Then run:
 repomedic scan .
 ```
 
-A PyPI release is not available yet. The GitHub installation above installs the current `main` branch.
-
 ### Install from a source checkout
 
 ```bash
 git clone https://github.com/Sala7Ab/repomedic.git
 cd repomedic
 python -m venv .venv
-# Windows PowerShell: .venv\Scripts\Activate.ps1
+# Windows PowerShell: .venv\\Scripts\\Activate.ps1
 # macOS/Linux: source .venv/bin/activate
 python -m pip install .
 ```
