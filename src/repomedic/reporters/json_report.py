@@ -1,4 +1,5 @@
 """JSON report serialization."""
+
 import json
 
 from repomedic.models import ScanReport
