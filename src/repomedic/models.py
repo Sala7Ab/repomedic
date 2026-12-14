@@ -1,4 +1,5 @@
 """Small data models used by RepoMedic."""
+
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field

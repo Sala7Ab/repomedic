@@ -1,11 +1,15 @@
 """Command-line interface for RepoMedic."""
+
 from __future__ import annotations
+
 import sys
 from pathlib import Path
 from typing import Annotated
+
 import typer
 from rich.console import Console
 from rich.table import Table
+
 from repomedic import __version__
 from repomedic.checks.basic import run_basic_checks
 from repomedic.core.scanner import iter_files, validate_root

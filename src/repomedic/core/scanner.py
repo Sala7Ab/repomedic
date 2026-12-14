@@ -1,11 +1,32 @@
 """Safe filesystem traversal for repository scans."""
+
 from __future__ import annotations
+
 from collections.abc import Iterator
 from pathlib import Path
 
-DEFAULT_EXCLUDES = frozenset({".git", ".hg", ".svn", ".venv", "venv", "env", "node_modules",
-    "__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache", ".tox", ".nox",
-    "dist", "build", ".idea", ".vscode"})
+DEFAULT_EXCLUDES = frozenset(
+    {
+        ".git",
+        ".hg",
+        ".svn",
+        ".venv",
+        "venv",
+        "env",
+        "node_modules",
+        "__pycache__",
+        ".pytest_cache",
+        ".mypy_cache",
+        ".ruff_cache",
+        ".tox",
+        ".nox",
+        "dist",
+        "build",
+        ".idea",
+        ".vscode",
+    }
+)
+
 
 def validate_root(path: Path) -> Path:
     expanded = path.expanduser()
@@ -16,8 +37,12 @@ def validate_root(path: Path) -> Path:
         raise NotADirectoryError(f"Scan path is not a directory: {path}")
     return root
 
-def iter_files(root: Path, extra_excludes: set[str] | None = None,
-               warnings: list[str] | None = None) -> Iterator[Path]:
+
+def iter_files(
+    root: Path,
+    extra_excludes: set[str] | None = None,
+    warnings: list[str] | None = None,
+) -> Iterator[Path]:
     """Yield regular files in stable order; never follow symlinks."""
     excluded = DEFAULT_EXCLUDES | frozenset(extra_excludes or ())
     stack = [root]
