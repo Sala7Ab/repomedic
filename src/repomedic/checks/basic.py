@@ -1,4 +1,5 @@
 """Initial repository hygiene checks. File contents are never opened."""
+
 from __future__ import annotations
 
 from pathlib import Path
