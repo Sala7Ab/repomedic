@@ -70,7 +70,8 @@ def run_basic_checks(
                     "RM005",
                     "Secret-like filename",
                     "high",
-                    "A filename commonly associated with secrets was found; contents were not read.",
+                    "A filename commonly associated with secrets was found; "
+                    "contents were not read.",
                     "Check whether credentials are present and rotate any exposed secrets.",
                     relative,
                 )
