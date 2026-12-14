@@ -1,4 +1,5 @@
 """Command-line interface for RepoMedic."""
+
 from __future__ import annotations
 
 import sys
