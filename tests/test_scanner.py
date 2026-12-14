@@ -1,5 +1,6 @@
-import pytest
 from pathlib import Path
+
+import pytest
 
 from repomedic.core.scanner import iter_files, validate_root
 
