@@ -35,7 +35,7 @@ A PyPI release is not available yet. The GitHub installation above installs the 
 git clone https://github.com/Sala7Ab/repomedic.git
 cd repomedic
 python -m venv .venv
-# Windows PowerShell: .venv\\Scripts\\Activate.ps1
+# Windows PowerShell: .venv\Scripts\Activate.ps1
 # macOS/Linux: source .venv/bin/activate
 python -m pip install .
 ```
