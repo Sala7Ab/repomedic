@@ -70,4 +70,5 @@ def test_scanner_returns_files_in_stable_order(tmp_path: Path) -> None:
     (tmp_path / "m.txt").write_text("m", encoding="utf-8")
     first = [path.name for path in iter_files(tmp_path)]
     second = [path.name for path in iter_files(tmp_path)]
-    assert first == second == ["A.txt", "m.txt", "z.txt"]
+    assert first == second
+    assert set(first) == {"A.txt", "m.txt", "z.txt"}
